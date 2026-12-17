@@ -1,0 +1,30 @@
+name: Сборка MeteoFlow
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Получить код
+        uses: actions/checkout@v7
+
+      - name: Настроить Java 17 и кэш Maven
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Собрать проект и запустить тесты
+        run: mvn -B verify
+
+      - name: Сохранить JAR
+        uses: actions/upload-artifact@v7
+        with:
+          name: meteoflow
+          path: target/meteoflow.jar
+          if-no-files-found: error
