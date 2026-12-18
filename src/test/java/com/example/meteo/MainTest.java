@@ -140,6 +140,16 @@ class MainTest {
     }
 
     @Test
+    void demoPrintsWeatherWithoutApiKey() {
+        assertEquals(0, application.runDemo());
+        String printed = output.toString(StandardCharsets.UTF_8);
+        assertTrue(printed.contains("Демонстрационный режим"));
+        assertTrue(printed.contains("Текущая температура: 4.00 °C"));
+        assertTrue(printed.contains("за 3 суток: 3.33 °C"));
+        assertEquals("", errors.toString(StandardCharsets.UTF_8));
+    }
+
+    @Test
     void preservesEntireBodyAndPrintsFractionalAverageSeparately() {
         String body = """
                 { "extra": "сохранить", "fact": {"temp":0}, "forecasts":[

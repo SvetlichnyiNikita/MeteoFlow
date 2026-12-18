@@ -24,13 +24,33 @@ public class Main {
 
     public static void main(String[] args) {
         Main application = new Main();
-        Scanner scanner = new Scanner(System.in);
-        String apiKey = System.getenv("YANDEX_WEATHER_API_KEY");
-        int status = application.run(scanner, apiKey);
-        scanner.close();
+        int status;
+        if (args.length == 1 && args[0].equals("--demo")) {
+            status = application.runDemo();
+        } else {
+            Scanner scanner = new Scanner(System.in);
+            String apiKey = System.getenv("YANDEX_WEATHER_API_KEY");
+            status = application.run(scanner, apiKey);
+            scanner.close();
+        }
         if (status != 0) {
             System.exit(status);
         }
+    }
+
+    int runDemo() {
+        limit = 3;
+        System.out.println("Демонстрационный режим. Данные для примера, без запроса к Яндекс Погоде.");
+        return printResponse(200, """
+                {
+                  "fact": {"temp": 4},
+                  "forecasts": [
+                    {"parts": {"day": {"temp_avg": 2}}},
+                    {"parts": {"day": {"temp_avg": 3}}},
+                    {"parts": {"day": {"temp_avg": 5}}}
+                  ]
+                }
+                """);
     }
 
     int run(Scanner scanner, String apiKey) {
